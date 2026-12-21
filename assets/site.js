@@ -1,3 +1,26 @@
+/* Yandex Metrika — shared by all eight pages. */
+(function (w, d) {
+  const id = 115240879;
+  if (w.lbMetrika115240879 || d.querySelector('script[src*="mc.yandex.ru/metrika/tag.js?id=115240879"]')) return;
+  w.lbMetrika115240879 = true;
+  if (!w.ym) {
+    w.ym = function () { (w.ym.a = w.ym.a || []).push(arguments); };
+    w.ym.l = Date.now();
+  }
+  if (!d.querySelector('script[src*="mc.yandex.ru/metrika/tag.js"]')) {
+    const tag = d.createElement('script');
+    tag.async = true;
+    tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
+    d.head.appendChild(tag);
+  }
+  w.ym(id, 'init', {
+    clickmap: true,
+    trackLinks: true,
+    accurateTrackBounce: true,
+    webvisor: false
+  });
+})(window, document);
+
 (function () {
   const start = () => {
     (function () {
