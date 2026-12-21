@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru" data-lb-entry="pending">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="content-language" content="ru" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <script id="lb-entry-script">
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const key = 'lucky-bear.age18.v1';
+  const savedChoice = () => {
+    try { return sessionStorage.getItem(key); }
+    catch (_) { return null; }
+  };
+  const state = savedChoice();
+  if (state === 'allowed') root.removeAttribute('data-lb-entry');
+  else if (state === 'denied') root.setAttribute('data-lb-entry', 'denied');
+
+  function prepare() {
+    const gate = document.getElementById('lb-age');
+    const title = document.getElementById('lb-age-title');
+    const yes = document.getElementById('lb-age-yes');
+    const no = document.getElementById('lb-age-no');
+    if (!root.hasAttribute('data-lb-entry')) {
+      gate.hidden = true;
+      return;
+    }
+    const focusTitle = () => title.focus({preventScroll:true});
+    const choose = decision => {
+      if (root.getAttribute('data-lb-entry') !== 'pending') return;
+      try { sessionStorage.setItem(key, decision); } catch (_) {}
+      if (decision === 'denied') {
+        root.setAttribute('data-lb-entry', 'denied');
+        focusTitle();
+        return;
+      }
+      gate.hidden = true;
+      root.removeAttribute('data-lb-entry');
+      window.dispatchEvent(new Event('lb-admitted'));
+      if (location.hash) {
+        requestAnimationFrame(() => {
+          const dest = document.getElementById(location.hash.slice(1));
+          if (dest) dest.scrollIntoView({block:'start'});
+        });
+      }
+    };
+    yes.addEventListener('click', () => choose('allowed'));
+    no.addEventListener('click', () => choose('denied'));
+    gate.addEventListener('keydown', e => {
+      if (e.key === 'Escape') e.preventDefault();
+      if (e.key !== 'Tab') return;
+      e.preventDefault();
+      if (root.getAttribute('data-lb-entry') === 'denied') { focusTitle(); return; }
+      const current = document.activeElement;
+      if (current === yes) no.focus();
+      else if (current === no) yes.focus();
+      else (e.shiftKey ? no : yes).focus();
+    });
+    focusTitle();
+  }
+  document.addEventListener('DOMContentLoaded', prepare, {once:true});
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && savedChoice() === 'denied' && root.getAttribute('data-lb-entry') !== 'denied') {
+      location.reload();
+    }
+  });
+})();
+
+</script>
+  <title>Приложение Лаки Бир для Android и iPhone — что можно скачать</title>
+  <meta name="description" content="Чем отличаются приложение Lucky Bear, APK для Android и ярлык сайта на iPhone. Как проверить источник, если предлагают скачать Лаки Бир бесплатно. 18+." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#102746" />
+  
+  <link rel="canonical" href="https://lucky-bear-premier.pro/app.html" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+
+  
+
+  <style>
+    /* Tokens & Palette */
+    :root {
+      --lb-c-2589FF: #2A7AD9;
+      --lb-c-25475C: #25475C;
+      --lb-c-111117: #111117;
+      --lb-c-FFFFFF: #FFFFFF;
+      --lb-c-5A7EA8: #5A7EA8;
+      --lb-c-2A7AD9: #2A7AD9;
+      --lb-c-262D36: #262D36;
+      --lb-c-06060C: #06060C;
+      
+      --lb-font-display: "Arial Black", Arial, sans-serif;
+      --lb-font-body: "Inter", Arial, Helvetica, sans-serif;
+      --lb-gutter: 24px;
+    }
+    @media (max-width: 720px) { :root { --lb-gutter: 16px; } }
+    *, *::before, *::after { box-sizing: border-box; } html, body { margin: 0; padding: 0; }
+    body { min-height: 100vh; font-family: var(--lb-font-body); color: var(--lb-c-111117); background: var(--lb-c-FFFFFF); }
+    img { max-width: 100%; height: auto; display: block; }
+    .page-bg {
+      background-image:linear-gradient(180deg, transparent 58%, rgba(243,247,252,.32) 75%, #f3f7fc 100%),
+        radial-gradient(ellipse 43% 57% at 50% 63%, rgba(249,252,255,.88), rgba(249,252,255,.35) 72%, transparent 100%),
+        url("images/alpine.webp");
+      pointer-events:none;
+    }
+    .page { min-height: 100vh; display: flex; flex-direction: column; } .page__main { flex: 1; }
+    .section { padding: 48px 0; }
+    
+    /* Header Fixed */
+    .lb-header-pill { 
+      width: 100%; max-width: 1100px; margin: 0 auto; padding: 16px var(--lb-gutter); box-sizing: border-box; 
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: transparent; 
+    }
+    .lb-header-pill__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 14px 10px 18px; border-radius: 999px; background: var(--lb-c-06060C); box-shadow: 0 12px 32px rgba(9, 9, 28, 0.28); }
+    .lb-header-pill__brand { display: flex; align-items: center; text-decoration: none; } .lb-header-pill__img { height: 36px; width: auto; object-fit: contain; }
+    .lb-header-pill__nav { display: flex; align-items: center; gap: 22px; }
+    .lb-header-pill__link { font-family: var(--lb-font-body); font-size: 13px; color: var(--lb-c-FFFFFF); text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; transition: color 0.2s ease; }
+    .lb-header-pill__link:hover { color: var(--lb-c-2589FF); }
+    .lb-header-pill__btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 22px; border-radius: 999px; background: var(--lb-c-2589FF); color: var(--lb-c-FFFFFF); font-family: var(--lb-font-body); font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; box-shadow: 0 8px 22px rgba(37, 137, 255, 0.30); transition: transform 0.2s ease, filter 0.2s ease; }
+    .lb-header-pill__btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    @media (max-width: 700px) { .lb-header-pill__nav { display: none; } }
+
+    .lb-footer-center { width: 100%; text-align: center; padding: 48px var(--lb-gutter) 32px; box-sizing: border-box; }
+    .lb-footer-center__logo { height: 52px; width: auto; margin: 0 auto 18px; object-fit: contain; filter: drop-shadow(0 12px 24px rgba(37, 137, 255, 0.22)); }
+    .lb-footer-center__disclaimer, .lb-footer-center__copy { margin: 0 0 8px; font-family: var(--lb-font-body); font-size: 14px; color: var(--lb-c-25475C); }
+    .lb-footer-center__copy { font-size: 13px; opacity: 0.85; }
+
+    /* Hero with Logo Center */
+    .lb-hero-welcome {
+      width: 100%; max-width: 900px; margin: 0 auto; padding: 140px var(--lb-gutter) 60px;
+      box-sizing: border-box; text-align: center; position: relative;
+    }
+    .lb-hero-welcome__glow {
+      position: absolute; left: 50%; top: 20px; transform: translateX(-50%);
+      width: min(520px, 90%); height: 260px;
+      background: radial-gradient(ellipse at center, rgba(37, 137, 255, 0.22) 0%, rgba(37, 137, 255, 0) 70%);
+      pointer-events: none; z-index: 0;
+    }
+    .lb-hero-welcome__logo {
+      position: relative; z-index: 1; width: min(200px, 46%); height: auto;
+      margin: 0 auto 24px; filter: drop-shadow(0 14px 30px rgba(37, 137, 255, 0.25));
+    }
+    .lb-hero-welcome__title {
+      position: relative; z-index: 1; margin: 0 0 16px;
+      font-family: var(--lb-font-display); font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700; line-height: 1.12; text-transform: uppercase; letter-spacing: 0.02em;
+    }
+    .lb-hero-welcome__title-dark { display: block; color: var(--lb-c-111117); }
+    .lb-hero-welcome__title-blue { display: block; color: var(--lb-c-2589FF); }
+    .lb-hero-welcome__text {
+      position: relative; z-index: 1; margin: 0 auto 28px; max-width: 600px;
+      font-family: var(--lb-font-body); font-size: 18px; line-height: 1.6; color: var(--lb-c-25475C);
+    }
+    .lb-hero-welcome__buttons {
+      position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+    }
+    .lb-hero-welcome__btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 32px;
+      border-radius: 999px; font-family: var(--lb-font-body); font-size: 16px; font-weight: 700;
+      text-decoration: none; transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lb-hero-welcome__btn:hover { transform: translateY(-2px); }
+    .lb-hero-welcome__btn--fill {
+      background: var(--lb-c-2589FF); color: var(--lb-c-FFFFFF); border: 2px solid var(--lb-c-2589FF);
+      box-shadow: 0 8px 22px rgba(37, 137, 255, 0.30);
+    }
+    .lb-hero-welcome__btn--outline {
+      background: var(--lb-c-FFFFFF); color: var(--lb-c-111117); border: 2px solid var(--lb-c-262D36);
+    }
+    .lb-hero-welcome__btn--outline:hover { border-color: var(--lb-c-2589FF); color: var(--lb-c-2589FF); }
+
+    /* Slider */
+    .lb-slider-equal { width: 100%; overflow: hidden; margin: 40px 0; }
+    .lb-slider-equal__track { display: flex; width: max-content; animation: lb-equal-scroll 40s linear infinite; }
+    .lb-slider-equal__group { display: flex; align-items: center; gap: 24px; padding: 0 12px; flex-shrink: 0; }
+    .lb-slider-equal__item {
+      width: 160px; height: 160px; border-radius: 24px; flex-shrink: 0; display: block;
+      overflow: hidden; text-decoration: none; box-shadow: 0 10px 24px rgba(9, 9, 28, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lb-slider-equal__item:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 32px rgba(9, 9, 28, 0.32); }
+    .lb-slider-equal__media { width: 100%; height: 100%; display: block; object-fit: cover; }
+    @keyframes lb-equal-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+    /* Hub Sections */
+    .hub__h2 { text-align: center; margin: 40px 0 16px; font-family: var(--lb-font-display); font-size: 28px; color: var(--lb-c-111117); }
+    .hub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 auto; max-width: 1100px; }
+    .hub a { display: block; padding: 16px 18px; border-radius: 12px; text-decoration: none; color: inherit;
+      border: 1px solid rgba(17, 17, 23, 0.12); background: #EEF4FF; transition: border-color .15s, transform .15s; }
+    .hub a:hover { transform: translateY(-2px); border-color: var(--lb-c-2589FF); }
+    .hub a strong { display: block; font-weight: 700; font-size: 15px; }
+    .hub a small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; opacity: .75; }
+    @media (max-width: 900px) { .hub { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .hub { grid-template-columns: 1fr; } }
+
+    /* Info Blocks - FIXED WIDTH FOR READABILITY */
+    .info-block {
+      max-width: 900px; /* Restricting width for better reading experience */
+      margin: 40px auto;
+      background: #fff; 
+      border-radius: 24px; 
+      padding: 40px;
+      border: 1px solid rgba(37, 71, 92, 0.12); 
+      box-shadow: 0 4px 12px rgba(9, 9, 28, 0.05);
+    }
+    .info-block h2 { font-family: var(--lb-font-display); font-size: 28px; color: var(--lb-c-2589FF); margin-bottom: 20px; text-transform: uppercase; }
+    .info-block h3 { font-family: var(--lb-font-display); font-size: 22px; color: var(--lb-c-111117); margin-top: 32px; margin-bottom: 12px; }
+    .info-block p { font-size: 16px; line-height: 1.7; color: var(--lb-c-25475C); margin-bottom: 16px; }
+    .info-block ul { margin-bottom: 20px; padding-left: 20px; color: var(--lb-c-25475C); }
+    .info-block li { margin-bottom: 10px; font-size: 16px; line-height: 1.6; }
+    .info-block table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+    .info-block th, .info-block td { border: 1px solid rgba(37, 71, 92, 0.12); padding: 12px; text-align: left; }
+    .info-block th { background: #EEF4FA; color: var(--lb-c-2589FF); font-weight: 700; }
+
+    /* Modal */
+    .lb-modal {
+      position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .lb-modal.is-open { display: flex; }
+    .lb-modal__overlay { position: absolute; inset: 0; background: rgba(9, 9, 28, 0.65); }
+    .lb-modal__card {
+      position: relative; z-index: 1; width: min(420px, 100%); border-radius: 28px; padding: 32px 28px 28px;
+      background: linear-gradient(160deg, #2589FF 0%, #2A7AD9 55%, #1E6BC8 100%);
+      color: var(--lb-c-FFFFFF); text-align: center; box-shadow: 0 20px 50px rgba(9, 9, 28, 0.35);
+    }
+    .lb-modal__close {
+      position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; border: 0; border-radius: 50%;
+      background: rgba(9, 9, 28, 0.25); color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+    }
+    .lb-modal__eyebrow { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+    .lb-modal__title { margin: 0 0 12px; font-family: var(--lb-font-display); font-size: clamp(28px, 5vw, 36px); font-weight: 700; text-transform: uppercase; }
+    .lb-modal__text { margin: 0 0 22px; font-size: 15px; line-height: 1.45; }
+    .lb-modal__btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 28px;
+      border-radius: 999px; background: var(--lb-c-06060C); color: var(--lb-c-FFFFFF); font-size: 15px;
+      text-transform: uppercase; text-decoration: none; transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .lb-modal__btn:hover { transform: translateY(-1px); filter: brightness(1.15); }
+
+    .floating-chest {
+      position: fixed; bottom: 20px; right: 20px; width: 64px; height: 64px; z-index: 999;
+      cursor: pointer; transition: transform 0.2s; filter: drop-shadow(0 4px 12px rgba(37, 137, 255, 0.4));
+    }
+    .floating-chest:hover { transform: scale(1.1) rotate(5deg); }
+    .floating-chest img { width: 100%; height: 100%; object-fit: contain; }
+  </style>
+  <link rel="stylesheet" href="assets/mobile.css" />
+
+<style id="lb-entry-style">
+/* Возрастное ограничение */
+html[data-lb-entry],html[data-lb-entry] body { overflow:hidden; background:#0b1c33; }
+html[data-lb-entry] body > :not(#lb-age) { display:none !important; }
+#lb-age, #lb-age * { box-sizing:border-box; }
+#lb-age { display:none; }
+html[data-lb-entry] #lb-age {
+  position:fixed; z-index:2000; inset:0; display:flex; overflow:auto;
+  overscroll-behavior:contain; padding:20px;
+  padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  background-color:#0b1c33;
+  background-image:radial-gradient(ellipse at 50% 24%,rgba(26,61,97,.48),rgba(9,30,55,.70)),url("images/alpine.webp");
+  background-position:center; background-size:cover;
+  color:#112039; font:16px/1.5 Arial,Helvetica,sans-serif;
+}
+#lb-age .age-window {
+  width:min(452px,100%); min-width:0; margin:auto; flex:none; overflow:hidden;
+  background:#fff; border-radius:28px; box-shadow:0 30px 90px #020b1a77,0 0 0 1px #ffffff38;
+}
+#lb-age .age-brand {
+  display:flex; align-items:center; justify-content:space-between; gap:18px; padding:24px 32px;
+  background:radial-gradient(ellipse at 70% 125%,#143463,transparent 60%),#080f20;
+}
+#lb-age .age-brand img { display:block; width:min(184px,65%); height:auto; min-width:0; object-fit:contain; }
+#lb-age .age-badge {
+  width:58px; height:58px; border:2px solid #65b3ff; border-radius:50%;
+  display:grid; place-items:center; flex:none; color:#fff; font:bold 22px/1 Arial,sans-serif;
+}
+#lb-age .age-copy { text-align:center; padding:30px 34px 32px; overflow-wrap:anywhere; }
+#lb-age h2 { margin:0; font:800 clamp(22px,5vw,28px)/1.2 Arial,sans-serif; letter-spacing:-.65px; color:#0d192e; outline:none; }
+#lb-age p { color:#435976; margin:14px auto 0; font-size:16px; line-height:1.55; text-wrap:pretty; }
+#lb-age .age-actions { display:grid; gap:12px; margin:26px 0 0; }
+#lb-age button {
+  appearance:none; cursor:pointer; display:flex; justify-content:center; align-items:center;
+  width:100%; min-height:51px; border:1.5px solid #aebfd2; color:#233952; border-radius:999px;
+  padding:12px 14px; background:#fff; font:700 16px/1.35 Arial,sans-serif;
+  transition:background-color .15s, border-color .15s;
+}
+#lb-age #lb-age-yes { background:#176cce; color:white; border-color:#176cce; }
+#lb-age #lb-age-yes:hover { background:#1058ab; border-color:#1058ab; }
+#lb-age #lb-age-no:hover { background:#eff6ff; border-color:#377ac4; }
+#lb-age button:focus-visible { outline:3px solid #0b62c7; outline-offset:3px; }
+#lb-age .deny-age,html[data-lb-entry="denied"] #lb-age .ask-age,
+html[data-lb-entry="denied"] #lb-age .age-actions { display:none; }
+html[data-lb-entry="denied"] #lb-age .deny-age { display:inline; }
+@media(max-width:470px) {
+  #lb-age .age-brand { padding:18px 22px; }
+  #lb-age .age-badge { width:48px; height:48px; font-size:19px; }
+  #lb-age .age-copy { padding:24px 21px; }
+  #lb-age p { font-size:15px; }
+  #lb-age .age-window { border-radius:23px; }
+}
+@media(max-height:490px) {
+  #lb-age .age-brand { padding:12px 20px; }
+  #lb-age .age-badge { width:42px; height:42px; font-size:17px; }
+  #lb-age .age-copy { padding:18px 20px 20px; }
+  #lb-age h2 { font-size:22px; }
+  #lb-age p { margin-top:10px; font-size:15px; }
+  #lb-age .age-actions { margin-top:16px; gap:10px; }
+}
+@media(max-height:490px) and (min-width:500px) {
+  #lb-age .age-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+</style>
+<noscript><style>#lb-age .age-actions { display:none !important; }</style></noscript>
+<style id="partner-links">
+.lb-slider-equal__item,.lb-hero-partner{position:relative}
+.lb-hero-partner{display:block;width:fit-content;margin:0 auto 18px;line-height:0;border-radius:18px;z-index:1}
+.lb-hero-partner .lb-hero-welcome__logo{display:block;margin:0}
+a.lb-bonus-light__step{text-decoration:none;color:inherit}
+.lb-outmark{display:inline-flex;align-items:center;justify-content:center;pointer-events:none;font-family:Arial,sans-serif;font-size:15px;font-weight:700;line-height:1}
+.lb-slider-equal__item .lb-outmark,.lb-hero-partner .lb-outmark,.lb-bonus-light__step .lb-outmark{position:absolute;right:7px;top:7px;width:24px;height:24px;background:#102846e8;color:white;box-shadow:0 0 0 1px #ffffff8f;z-index:2;border-radius:50%}
+.lb-hero-partner .lb-outmark{right:0;top:auto;bottom:0}
+.lb-bonus-light__step .lb-outmark{width:19px;height:19px;font-size:13px;right:5px;top:5px}
+.lb-hero-welcome__btn .lb-outmark{margin-left:6px}
+.lb-slider-equal__item:hover .lb-outmark,.lb-bonus-light__step:hover .lb-outmark,.lb-hero-partner:hover .lb-outmark{background:#1258a5}
+</style>
+</head>
+
+<body>
+  <div id="lb-age" role="dialog" aria-modal="true" aria-labelledby="lb-age-title" aria-describedby="lb-age-note">
+    <div class="age-window">
+      <div class="age-brand">
+        <img src="images/menu-logo.png" alt="Lucky Bear" width="172" height="36">
+        <span class="age-badge" aria-hidden="true">18+</span>
+      </div>
+      <div class="age-copy">
+        <h2 id="lb-age-title" tabindex="-1">
+          <span class="ask-age">Вам уже есть 18 лет?</span>
+          <span class="deny-age">Вход ограничен</span>
+        </h2>
+        <p id="lb-age-note">
+          <span class="ask-age">Сайт предназначен только для совершеннолетних. Азартные игры могут вызвать зависимость и привести к потере денег.</span>
+          <span class="deny-age">Этот сайт доступен только с 18 лет. Вы можете закрыть вкладку.</span>
+        </p>
+        <div class="age-actions">
+          <button type="button" id="lb-age-yes">Мне есть 18 лет</button>
+          <button type="button" id="lb-age-no">Мне нет 18 лет</button>
+        </div>
+        <noscript><p>Для подтверждения возраста включите JavaScript и обновите страницу.</p></noscript>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <div class="page">
+    <!-- ═══ Шапка ═══ -->
+    <header class="lb-header-pill">
+      <div class="lb-header-pill__inner">
+        <a class="lb-header-pill__brand" href="index.html" aria-label="Lucky Bear Premier — на главную">
+          <img class="lb-header-pill__img" src="images/menu-logo.png" alt="Lucky Bear Premier" width="150" height="36" />
+        </a>
+        <nav class="lb-header-pill__nav" aria-label="Основное меню Lucky Bear Premier">
+          <a class="lb-header-pill__link" href="index.html" title="Главная">Главная</a>
+          <a class="lb-header-pill__link" href="bonus.html" title="Бонусы">Бонусы</a>
+          <a class="lb-header-pill__link" href="games.html" title="Игры">Игры</a>
+          <a class="lb-header-pill__link" href="mirror.html" title="Зеркало">Зеркало</a>
+          <a class="lb-header-pill__link" href="faq.html" title="Частые вопросы">Вопросы</a>
+        </nav>
+        <details class="lb-menu">
+          <summary aria-label="Меню разделов"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></summary>
+          <nav aria-label="Все разделы">
+              <a href="index.html">Главная</a>
+              <a href="bonus.html">Бонусы</a>
+              <a href="games.html">Игры</a>
+              <a href="app.html" aria-current="page">Приложение</a>
+              <a href="mirror.html">Зеркало</a>
+              <a href="reviews.html">Отзывы</a>
+              <a href="contacts.html">Контакты</a>
+              <a href="faq.html">Вопросы и ответы</a>
+          </nav>
+        </details>
+        <a class="lb-header-pill__btn" href="https://megaplay333.site/26JXJv" rel="sponsored nofollow" title="Внешняя партнёрская ссылка · 18+">Войти</a>
+      </div>
+    </header>
+
+    <main class="page__main" id="top">
+      
+      <!-- ═══ Hero Секция с Лого ═══ -->
+      <section class="section section--tight">
+        <div class="lb-hero-welcome">
+          <div class="lb-hero-welcome__glow" aria-hidden="true"></div>
+          <a class="lb-hero-partner" href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" title="Партнёрская ссылка · megaplay333.site" aria-label="Lucky Bear · Партнёрская ссылка · megaplay333.site"><img class="lb-hero-welcome__logo" src="images/logo.png" alt="Казино Лаки Бир Геймс" width="200" height="200" fetchpriority="high" decoding="async" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+          <h1 class="lb-hero-welcome__title">
+            <span class="lb-hero-welcome__title-blue">Приложение Лаки Бир</span>
+            <span class="lb-hero-welcome__title-dark">Android и iPhone</span>
+          </h1>
+          <p class="lb-hero-welcome__text">Чем отличается мобильная версия Lucky Bear от установленной программы и что проверить, если вам предлагают скачать приложение Лаки Бир.</p>
+          <div class="lb-hero-welcome__buttons">
+            <a class="lb-hero-welcome__btn lb-hero-welcome__btn--fill" href="#details">О приложении</a>
+            <a class="lb-hero-welcome__btn lb-hero-welcome__btn--outline" href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" title="Партнёрская ссылка · megaplay333.site">Игры у партнёра<span class="lb-outmark" aria-hidden="true">↗</span></a>
+          </div>
+          <p class="lb-partner">18+ · Картинки игр и ссылки со знаком ↗ ведут на сайт партнёра.</p>
+        </div>
+      </section>
+
+      <!-- ═══ Карусель Игр (для связности) ═══ -->
+      <section class="section section--games" id="games" aria-label="Галерея игр">
+        <div class="container">
+          
+          <div class="lb-slider-equal">
+            <div class="lb-slider-equal__track">
+              <div class="lb-slider-equal__group">
+                <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" class="lb-slider-equal__item" title="Crazy Time · Партнёрская ссылка · megaplay333.site" aria-label="Crazy Time · Партнёрская ссылка · megaplay333.site"><img class="lb-slider-equal__media" src="images/crazy-time.jpg" alt="Crazy Time" loading="lazy" width="160" height="160" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+                <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" class="lb-slider-equal__item" title="Mines · Партнёрская ссылка · megaplay333.site" aria-label="Mines · Партнёрская ссылка · megaplay333.site"><img class="lb-slider-equal__media" src="images/mines.jpg" alt="Mines" loading="lazy" width="160" height="160" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+                <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" class="lb-slider-equal__item" title="Tower Rush · Партнёрская ссылка · megaplay333.site" aria-label="Tower Rush · Партнёрская ссылка · megaplay333.site"><img class="lb-slider-equal__media" src="images/tower-rush.jpg" alt="Tower Rush" loading="lazy" width="160" height="160" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+                <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" class="lb-slider-equal__item" title="Anubis Wrath · Партнёрская ссылка · megaplay333.site" aria-label="Anubis Wrath · Партнёрская ссылка · megaplay333.site"><img class="lb-slider-equal__media" src="images/anubis-wrath.jpg" alt="Anubis Wrath" loading="lazy" width="160" height="160" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+                <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" class="lb-slider-equal__item" title="Wild Bounty · Партнёрская ссылка · megaplay333.site" aria-label="Wild Bounty · Партнёрская ссылка · megaplay333.site"><img class="lb-slider-equal__media" src="images/wild-bounty-snowdown.jpg" alt="Wild Bounty" loading="lazy" width="160" height="160" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+                <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" class="lb-slider-equal__item" title="Speed Roulette · Партнёрская ссылка · megaplay333.site" aria-label="Speed Roulette · Партнёрская ссылка · megaplay333.site"><img class="lb-slider-equal__media" src="images/speed-roulette.jpg" alt="Speed Roulette" loading="lazy" width="160" height="160" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+              </div>
+              <div class="lb-slider-equal__group" aria-hidden="true">
+                 <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" class="lb-slider-equal__item" tabindex="-1" title="Crazy Time · Партнёрская ссылка · megaplay333.site" aria-label="Crazy Time · Партнёрская ссылка · megaplay333.site"><img width="160" height="160" class="lb-slider-equal__media" src="images/crazy-time.jpg" alt="Crazy Time" loading="lazy" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+                 <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" class="lb-slider-equal__item" tabindex="-1" title="Mines · Партнёрская ссылка · megaplay333.site" aria-label="Mines · Партнёрская ссылка · megaplay333.site"><img width="160" height="160" class="lb-slider-equal__media" src="images/mines.jpg" alt="Mines" loading="lazy" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+                 <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" class="lb-slider-equal__item" tabindex="-1" title="Tower Rush · Партнёрская ссылка · megaplay333.site" aria-label="Tower Rush · Партнёрская ссылка · megaplay333.site"><img width="160" height="160" class="lb-slider-equal__media" src="images/tower-rush.jpg" alt="Tower Rush" loading="lazy" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+                 <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" class="lb-slider-equal__item" tabindex="-1" title="Anubis Wrath · Партнёрская ссылка · megaplay333.site" aria-label="Anubis Wrath · Партнёрская ссылка · megaplay333.site"><img width="160" height="160" class="lb-slider-equal__media" src="images/anubis-wrath.jpg" alt="Anubis Wrath" loading="lazy" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+                 <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" class="lb-slider-equal__item" tabindex="-1" title="Wild Bounty · Партнёрская ссылка · megaplay333.site" aria-label="Wild Bounty · Партнёрская ссылка · megaplay333.site"><img width="160" height="160" class="lb-slider-equal__media" src="images/wild-bounty-snowdown.jpg" alt="Wild Bounty" loading="lazy" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+                 <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow noopener noreferrer" class="lb-slider-equal__item" tabindex="-1" title="Speed Roulette · Партнёрская ссылка · megaplay333.site" aria-label="Speed Roulette · Партнёрская ссылка · megaplay333.site"><img width="160" height="160" class="lb-slider-equal__media" src="images/speed-roulette.jpg" alt="Speed Roulette" loading="lazy" /><span class="lb-outmark" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Разделы ═══ -->
+      <section class="section" id="razdely" aria-labelledby="hub-title">
+        <div class="container">
+          <h2 class="hub__h2" id="hub-title"><span class="lb-seo__title-dark">Разделы </span><span class="lb-seo__title-blue">Казино Лаки Бир</span></h2>
+          <form class="lb-finder" id="find" role="search" aria-label="Поиск по разделам" hidden>
+              <div class="lb-field">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+                <input type="search" id="find-text" aria-label="Поиск по сайту" aria-controls="find-results" placeholder="Поиск по сайту" maxlength="160" autocomplete="off" spellcheck="false">
+                <button type="submit">Найти</button>
+              </div>
+              <div id="find-results" aria-live="polite"></div>
+            </form>
+          <div class="hub">
+            <a href="index.html" title="На главную"><svg class="hub-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg><strong>Главная</strong><small>Партнёрский сайт</small><svg class="hub-direction" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow" title="Внешняя партнёрская ссылка · 18+"><svg class="hub-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12m-5-5 5 5-5 5"/></svg><strong>Вход</strong><small>Личный кабинет</small><svg class="hub-direction" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            <a href="mirror.html" title="Lucky Bear зеркало"><svg class="hub-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M9 15l6-6m-5 9-1.4 1.4a4.2 4.2 0 0 1-6-6l3.9-3.9a4.2 4.2 0 0 1 6 0M14 6l1.4-1.4a4.2 4.2 0 0 1 6 6l-3.9 3.9a4.2 4.2 0 0 1-6 0"/></svg><strong>Зеркало</strong><small>Проверка адреса сайта</small><svg class="hub-direction" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow" title="Внешняя партнёрская ссылка · 18+"><svg class="hub-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M9 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM2 21a7 6 0 0 1 14 0M19 7v6m-3-3h6"/></svg><strong>Регистрация</strong><small>Создание аккаунта</small><svg class="hub-direction" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            <a href="https://megaplay333.site/26JXJv" rel="sponsored nofollow" title="Внешняя партнёрская ссылка · 18+"><svg class="hub-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h15a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6c0-1 .5-2 2-2l11-2v3M21 10h-5a2.5 2.5 0 0 0 0 5h5M16.5 12.5h.1"/></svg><strong>Вывод</strong><small>Заявка на выплату</small><svg class="hub-direction" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            <a href="reviews.html" title="Lucky Bear отзывы"><svg class="hub-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H3V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6"/></svg><strong>Отзывы</strong><small>Выплаты и жалобы</small><svg class="hub-direction" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            <a href="bonus.html" title="Lucky Bear бонусы"><svg class="hub-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C6 8 4 6 6 3.7 8.4 1 11 5 12 8Zm0 0c6 0 8-2 6-4.3C15.6 1 13 5 12 8Z"/></svg><strong>Бонусы</strong><small>Промокоды и условия акций</small><svg class="hub-direction" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            <a href="games.html" title="Lucky Bear игры"><svg class="hub-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><strong>Игры</strong><small>Слоты, демо и «Мины»</small><svg class="hub-direction" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            <a href="contacts.html" title="Контакты Lucky Bear"><svg class="hub-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 14v-3a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-5M3 11h4v6H5a2 2 0 0 1-2-2Zm18 0h-4v6h4"/></svg><strong>Контакты</strong><small>Каналы поддержки</small><svg class="hub-direction" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Справочная информация ═══ -->
+      <section class="section">
+        <div class="info-block" id="details">
+          <h2 id="versions" tabindex="-1">Обязательно ли скачивать приложение Лаки Бир?</h2>
+
+<p>Чтобы читать этот обзор на телефоне, достаточно браузера. Приложение, установочный файл и ярлык сайта работают по-разному. Здесь нет файлов для установки и подтверждённых ссылок на загрузку.</p><div class="lb-table" tabindex="0" role="region" aria-label="Сравнение с прокруткой"><table><thead><tr><th scope="col">Вариант</th><th scope="col">Как его распознать</th></tr></thead><tbody><tr><td>Мобильный сайт</td><td>Открывается в браузере по адресу страницы</td></tr><tr><td>APK для Android</td><td>Отдельный файл, после открытия которого система предлагает установить программу</td></tr><tr><td>Ярлык на iPhone</td><td>Значок на домашнем экране может открывать веб-страницу</td></tr></tbody></table></div>
+          <h3 id="download" tabindex="-1">Как скачать Лаки Бир и проверить источник?</h3>
+
+<p>Уточните имя разработчика, адрес страницы и версию приложения. Предложение «Скачать казик Лаки Бир» в личном сообщении может вести к чужому файлу. Одинаковые название и иконка могут быть у разных программ.</p>
+<p>Если в описании для iPhone предлагают APK, это несоответствие. Файл APK предназначен для Android. Добавление сайта на экран «Домой» не подтверждает подлинность страницы.</p>
+          <h3 id="free" tabindex="-1">Что значит «скачать Лаки Бир бесплатно»?</h3>
+
+<p>Слово «бесплатно» относится к загрузке. Оно не означает, что все функции доступны без оплаты. Для знакомства с правилами игры отдельно проверьте, предусмотрен ли <a href="games.html#demo">деморежим</a>.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ═══ Подвал ═══ -->
+    <footer class="lb-footer-center">
+      <img class="lb-footer-center__logo" src="images/logo.png" alt="Казино Лаки Бир" width="52" height="52" />
+      <p class="lb-footer-center__disclaimer">18+. Играйте ответственно. Азартные игры могут вызвать зависимость. Только для лиц старше 18 лет.</p>
+      <nav class="lb-footer-links" aria-label="Справочная информация"><a href="faq.html">Частые вопросы</a><a href="reviews.html">Отзывы</a><a href="contacts.html">Контакты</a></nav>
+      <p class="lb-footer-center__copy">Партнёрский сайт о Lucky Bear. Владелец может получать вознаграждение за переходы.</p>
+      <p class="lb-footer-center__copy">© 2026 Lucky Bear Premier · 18+</p>
+    </footer>
+  </div>
+
+  <!-- ═══ Модалка ═══ -->
+  <div class="lb-modal" data-lb-modal id="lb-bonus-modal">
+    <div class="lb-modal__overlay" data-lb-modal-close></div>
+    <div class="lb-modal__card" role="dialog" aria-modal="true" aria-labelledby="lb-bonus-title">
+      <button class="lb-modal__close" type="button" aria-label="Закрыть" data-lb-modal-close>×</button>
+      <p class="lb-modal__eyebrow">Пример приветственного пакета</p>
+      <h2 class="lb-modal__title" id="lb-bonus-title">До 500% и 250 FS</h2>
+      <p class="lb-modal__text">Проверьте срок действия, ограничения и доступность предложения для вашего аккаунта на стороне оператора.</p>
+      <a class="lb-modal__btn" href="https://megaplay333.site/26JXJv" rel="sponsored nofollow" title="Внешняя партнёрская ссылка · 18+">Забрать бонус</a>
+    </div>
+  </div>
+
+  <!-- ═══ Плавающая кнопка Сундук ═══ -->
+  <button type="button" class="floating-chest" aria-label="Показать бонусы" aria-haspopup="dialog" aria-controls="lb-bonus-modal">
+    <img src="images/chest-open.png" alt="">
+  </button>
+
+  <script src="assets/site.js" defer></script>
+  <script src="assets/search.js" defer></script>
+</body>
+</html>
